@@ -1,0 +1,13 @@
+# sheet bend = the bowline diagram with the big loop cut (a bowline is a sheet bend whose
+# two ropes are joined into one loop). Rope A: top, down through its own twist (the bight);
+# rope B: from the right-hand cut end up through the bight, round behind A, back down.
+              V
+              |
+              |
+             /|-\
+             \-\|
+            /--||-\
+            | \---/
+            |  ||
+            |  V|
+            \> </

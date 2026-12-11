@@ -1,0 +1,11 @@
+# bowline - diagram from johnhw/blender_knots README (MIT licence)
+              V
+              |
+              |
+             /|-\
+             \-\|
+            /--||-\
+            | \---/
+            |  ||
+            |  V|
+            \---/

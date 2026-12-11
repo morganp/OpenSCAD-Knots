@@ -98,6 +98,11 @@ function _acc(p, i=0, a=[0]) = i >= len(p)-1 ? a :
 function self_gap(path, skip) = let(s = _acc(path), n = len(path))
     min([for (i = [0:n-2]) for (j = [i+1:n-1]) if (s[j]-s[i] > skip) norm(path[i]-path[j])]);
 
+// Same, but also says where: [distance, point_a, point_b].
+function self_gap_at(path, skip) = let(s = _acc(path), n = len(path),
+    c = [for (i = [0:n-2]) for (j = [i+1:n-1]) if (s[j]-s[i] > skip) [norm(path[i]-path[j]), path[i], path[j], i, j, len(path)]],
+    m = min([for (q = c) q[0]])) c[search(m, [for (q = c) q[0]])[0]];
+
 // Smallest centreline distance between two different ropes.
 function pair_gap(a, b) = min([for (p = a) for (q = b) norm(p-q)]);
 
@@ -105,6 +110,7 @@ function pair_gap(a, b) = min([for (p = a) for (q = b) norm(p-q)]);
 module check_rope(path, r, name="rope", tol=0.2, skip=0) {
     g = self_gap(path, skip > 0 ? skip : 8*r);
     echo(str(name, ": self surface gap = ", g - 2*r, " mm"));
+    if (g - 2*r < tol) echo(str(name, ": tightest spot ", self_gap_at(path, skip > 0 ? skip : 8*r)));
     assert(g - 2*r >= tol, str(name, " overlaps itself (gap ", g-2*r, " mm)"));
 }
 module check_pair(a, b, ra, rb, name="ropes", tol=0.2) {

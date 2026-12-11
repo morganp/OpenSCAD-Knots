@@ -19,6 +19,19 @@ sweep, so use `lib/knots.scad` (no dependencies; BOSL2/Anchorscad not needed):
 Do NOT build knots from chained `hull()` of spheres or per-segment cylinders
 unless asked: it's slow, leaves facets at bends and creates self-overlap.
 
+## Ready-made scouting knots
+`lib/scout_knots.scad`: overhand, figure-eight, reef, bowline, sheet bend, clove hitch, round turn + two half hitches.
+Status table (which are verified, which are only checked by eye) is in `docs/knots.md`: **quote it, don't overstate it**.
+Not yet modelled: taut-line, timber hitch, sheepshank.
+
+Two ways knots are made here:
+1. **ASCII diagram -> 3D** (`tools/ascii_knot.py`, diagrams in `knots/`): safest for new knots, because the
+   crossing structure is a drawing you can compare with a published diagram. A line that runs into a
+   perpendicular line's character passes *under* it.
+2. **Procedure in 3D** (`lib/hitches.scad`): used for hitches on a post, where the post is a separate solid.
+   The result must be checked against a trusted picture: a path that merely winds round a post is not a hitch.
+Always keep `check=true` (clearance assertions) and look at a render before calling a knot correct.
+
 ## Building knots from elements
 `lib/knot_elements.scad` has the basic moves (bight, loop over/under, turn, straight,
 open_knot) returning control points; `chain()` them, then `rope(catmull(path))`. Full

@@ -1,4 +1,11 @@
-# bowline - diagram from johnhw/blender_knots README (MIT licence)
+# BOWLINE. The standing part comes down from the top and makes a small loop; the end
+# goes round the eye, up through the small loop, round behind the standing part and
+# back down through the loop ("the rabbit comes out of the hole, round the tree and
+# back down the hole"). The end finishes inside the eye.
+# Diagram from johnhw/blender_knots (MIT licence).
+# Shown made fast round a spar (the P----P line), which keeps the eye open.
+#! post_radius 4
+#! expect bowline-closure
               V
               |
               |
@@ -8,4 +15,8 @@
             | \---/
             |  ||
             |  V|
+            |   |
+            |   |
+     P------|----------P
+            |   |
             \---/

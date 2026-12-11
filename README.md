@@ -4,8 +4,8 @@
 How to model knots in OpenSCAD – with each rope as its own object so a slicer can colour them separately.
 
 - `lib/knots.scad` – dependency-free rope sweep (`rope`, `catmull`, `ropes_part`).
-- `lib/scout_knots.scad` – **the knot library**: `overhand_knot`, `figure_eight_knot`, `reef_knot`, `bowline`, `sheet_bend`, `clove_hitch`, `round_turn_two_half_hitches`. Status and confidence of each: `docs/knots.md`.
-- `tools/ascii_knot.py`, `knots/*.txt` – turn ASCII knot diagrams into 3D data; `tools/check_all.sh` re-renders everything with clearance assertions.
+- `lib/scout_knots.scad` – **the knot library**, ten scouting knots: overhand, figure-eight, reef, sheet bend, bowline, clove hitch, round turn and two half hitches, taut-line hitch, timber hitch, sheepshank. `scout_knot("reef", r = 2.5)`. How each is verified: `docs/knots.md`.
+- `knots/*.txt`, `tools/knots.py` – each knot is a text crossing diagram; the tool identifies the knot type (Jones polynomial), tightens it, checks nothing passed through anything and that parts never overlap, and writes `lib/knot_data.scad`. `tools/check.sh` runs all of it plus an OpenSCAD export of every part.
 - `lib/knot_elements.scad` – the basic moves (`bight`, `loop`, `turn`, `straight`, `open_knot`, `chain`) plus `check_rope` / `check_pair` clearance assertions. See `docs/elements.md`.
 - `examples/trefoil.scad` – single closed rope.
 - `examples/elements_demo.scad`, `overhand.scad`, `figure_eight.scad` – the elements and two single-rope knots.

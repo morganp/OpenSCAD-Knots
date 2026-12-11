@@ -1,0 +1,29 @@
+# TIMBER HITCH on a log (the P----P line). The standing part comes down from the top.
+#
+# The rope goes down the front of the log, under it and up the back; the end is then
+# passed round the standing part and twisted three times round its own part (the part
+# that has just come round the log).
+#
+# Check: with the log pulled out and the end carried away, an end hooked round the
+# standing part and closed over 6 half-twists is a twist knot (8_1, or 7_2 if the twists
+# run the other way). In use it holds only because the log is in the loop and the
+# twists are jammed against it.
+#! post_radius 5
+#! expect twist6
+            v
+            |
+            |
+      /-----|-\
+    /---------/
+    \-|-\   |
+    /---/   |
+    \-|-\   |
+    /---/   |
+    \-|-\   |
+    /---/   |
+    \-|---> |
+      |     |
+      |     |
+ P----------|-----P
+      |     |
+      \-----/

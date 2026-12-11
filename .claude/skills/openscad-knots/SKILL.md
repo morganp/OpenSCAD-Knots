@@ -20,17 +20,23 @@ Do NOT build knots from chained `hull()` of spheres or per-segment cylinders
 unless asked: it's slow, leaves facets at bends and creates self-overlap.
 
 ## Ready-made scouting knots
-`lib/scout_knots.scad`: overhand, figure-eight, reef, bowline, sheet bend, clove hitch, round turn + two half hitches.
-Status table (which are verified, which are only checked by eye) is in `docs/knots.md`: **quote it, don't overstate it**.
-Not yet modelled: taut-line, timber hitch, sheepshank.
+`lib/scout_knots.scad` has ten: overhand, figure_eight, reef, sheet_bend, bowline, clove_hitch,
+round_turn_two_half_hitches, taut_line_hitch, timber_hitch, sheepshank - `scout_knot(name, r)`.
+What is and is not proven about each is in `docs/knots.md`: **quote it, don't overstate it**.
 
-Two ways knots are made here:
-1. **ASCII diagram -> 3D** (`tools/ascii_knot.py`, diagrams in `knots/`): safest for new knots, because the
-   crossing structure is a drawing you can compare with a published diagram. A line that runs into a
-   perpendicular line's character passes *under* it.
-2. **Procedure in 3D** (`lib/hitches.scad`): used for hitches on a post, where the post is a separate solid.
-   The result must be checked against a trusted picture: a path that merely winds round a post is not a hitch.
-Always keep `check=true` (clearance assertions) and look at a render before calling a knot correct.
+## Adding a knot: diagram -> verify -> tighten (preferred)
+1. Draw the crossing diagram in `knots/<name>.txt` (notation at the top of `tools/knots.py`; the
+   character drawn at a crossing is the strand on top; `P---P` is a post, a separate solid).
+2. Work out what knot type the rope alone should be and write it as `#! expect ...` *before* running
+   the tool (e.g. two same-way half hitches = granny; a hitch that falls apart off its spar = unknot).
+   A mismatch means a crossing is wrong - fix the diagram, never the expectation, unless you can
+   explain the difference (count twists again, etc.).
+3. `tools/check.sh` builds `lib/knot_data.scad`: knot type, tightening, invariants unchanged by
+   tightening, clearance, and an OpenSCAD export of every part.
+4. Render and look: `xvfb-run -a openscad --viewall --autocenter -o x.png -D 'which="name"' examples/scout_knots.scad`
+   (no `--render`, it drops colours). If the shape is stretched, move the diagram's columns closer;
+   if a loop collapses, put a post through it or `#! pin` it.
+Unknot-type hitches (clove hitch, sheepshank) are only weakly checked by the polynomial; say so.
 
 ## Building knots from elements
 `lib/knot_elements.scad` has the basic moves (bight, loop over/under, turn, straight,

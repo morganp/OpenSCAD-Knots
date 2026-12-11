@@ -1,0 +1,25 @@
+# CLOVE HITCH on a spar (the P----P line). Seen from the front; a rope drawn across
+# the spar is in front of it, a rope hidden by the spar is behind it.
+#
+# Following the rope from the bottom end: up the front of the spar, over the top and
+# down the back (first turn), then diagonally across the front, OVER the first strand,
+# round the spar again in the same direction (second turn), and the end comes up the
+# front UNDER that same diagonal. Both ends are nipped under the one diagonal, and they
+# leave in opposite directions.
+#
+# Check: slide the spar out and nothing is left (two simple kinks) -> unknot.
+#! post_radius 2.5
+#! expect unknot
+           ^
+           |
+       +-+ | +-+
+       | | | | |
+       | | | | |
+ P-------|-|-|-------P
+       | | | | |
+       +-----+ |
+         | |   |
+         | +---+
+         |
+         |
+         v

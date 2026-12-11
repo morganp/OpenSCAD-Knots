@@ -1,0 +1,10 @@
+# OVERHAND KNOT (thumb knot). Make a loop and pass the end through it.
+# Three crossings, alternately over and under: the trefoil.
+#! expect trefoil
+            ^
+            |
+        +-------+
+        |   |   |
+    >-------|---+
+        |   |
+        +---+

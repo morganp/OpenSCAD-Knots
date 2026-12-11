@@ -1,4 +1,5 @@
 # figure-eight - diagram from johnhw/blender_knots README (MIT licence)
+#! expect figure8
               +--+
               |  |
         >-----|-----+

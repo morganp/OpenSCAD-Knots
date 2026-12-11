@@ -1,0 +1,28 @@
+# ROUND TURN AND TWO HALF HITCHES. The post is the vertical P..P line; the standing
+# part runs off to the right (to the load).
+#
+# Round turn: the rope passes in front of the post, behind, in front and behind again.
+# Two half hitches: the returning part then ties a clove hitch round the standing part,
+# first hitch nearer the post, second further out, both made in the same direction
+# (the same structure as clove_hitch.txt with the standing part as the spar).
+#
+# Check: with the post pulled out this is a granny knot (two half hitches are a
+# capsized granny; reversed half hitches would give a reef/square knot instead).
+#! post_radius 2.5
+#! expect granny
+    P
+    |
+    |
+    |         ^
+    |         |
+    |     /-\ | /-\
+    |     | | | | |
+    |     | | | | |
+ /----------|-|-|--------<
+ \--|--\  | | | | |
+ /-----/  \-----/ |
+ \--|-------/ |   |
+    |         \---/
+    |
+    |
+    P

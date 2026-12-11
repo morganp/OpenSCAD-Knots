@@ -1,4 +1,11 @@
-# reef knot - diagram from johnhw/blender_knots README (MIT licence)
+# REEF KNOT (square knot): two half knots, left over right then right over left.
+# Each rope is a bight; the two ends of each rope leave side by side, on the same side
+# of the other rope's bight.  Diagram from johnhw/blender_knots (MIT licence).
+#
+# Check: joining the ropes end to end (A to B on each side) gives the square knot, a
+# trefoil plus its mirror image.  A granny knot would give two trefoils of the same hand.
+#! expect square
+#! join A0-B0 A1-B1
                  +--+
         >--------|-----+
                  |  +----------<

@@ -1,0 +1,20 @@
+# SHEEPSHANK. The rope is folded into three parallel parts (an S), and at each end the
+# standing part takes a half hitch round the bight next to it.
+#
+# Each half hitch: the standing part goes down in front of the two legs of the bight,
+# up behind them, and then passes between its own incoming part and the bight before
+# carrying on, so the incoming part bears down on it. (Crossing the other way would be
+# a plain turn that slides off.)
+#
+# Check: it is only a shortening, so pulling the bights out leaves a straight rope ->
+# unknot. The bight tips are pinned while relaxing, as tension would pull them out.
+#! pin 6,5 30,3
+#! expect unknot
+
+         /------\      /---\
+>--------|---\  \------|------\
+         |   |         |   |  |
+      /------|---------|------/
+      |  |   |         |   |
+      \------|------\  \---|-------->
+         \---/      \------/

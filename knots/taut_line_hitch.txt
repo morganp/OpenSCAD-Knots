@@ -1,0 +1,28 @@
+# TAUT-LINE HITCH (ABOK 1856, the version taught in Scouting). The stake is the vertical
+# P..P line; the standing part runs off to the right (to the tent).
+#
+# The rope goes round the stake, comes back alongside the standing part and makes TWO
+# turns round it working back towards the stake (inside the loop), then crosses over
+# those turns and finishes with ONE half hitch on the far side (outside the loop), made
+# in the same direction. It is a clove hitch round the standing part with one extra turn.
+#
+# Check: with the stake pulled out this is a double overhand (cinquefoil) followed by an
+# overhand (trefoil) of the same hand.
+#! post_radius 2
+#! expect cinquefoil+trefoil
+    P
+    |
+    |
+    |             ^
+    |             |
+    |     /-\ /-\ | /-\
+    |     | | | | | | |
+    |     | | | | | | |
+  /---------|---|-|-|--------<
+  \-|--\  | \-/ | | | |
+    |  |  \---------/ |
+    |  \--------/ |   |
+    |             \---/
+    |
+    |
+    P

@@ -1,6 +1,14 @@
-# sheet bend = the bowline diagram with the big loop cut (a bowline is a sheet bend whose
-# two ropes are joined into one loop). Rope A: top, down through its own twist (the bight);
-# rope B: from the right-hand cut end up through the bight, round behind A, back down.
+# SHEET BEND. Rope B is the bight (the two ends at the bottom right; the longer one is
+# its standing part). Rope A comes down from the top, goes up through the bight, round
+# behind both legs of it and is nipped under its own standing part.
+#
+# This is the bowline diagram with the eye cut: a bowline is a sheet bend tied between
+# the end of a rope and its own standing part. The short ends of A and B lie on the
+# same side of the knot, as they should.
+#
+# Check: joining A's working end to B's standing part must give back the bowline.
+#! expect bowline-closure
+#! join A1-B1
               V
               |
               |
@@ -9,5 +17,6 @@
             /--||-\
             | \---/
             |  ||
-            |  V|
-            \> </
+          <-/  V|
+                |
+                v

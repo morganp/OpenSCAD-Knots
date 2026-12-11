@@ -19,6 +19,14 @@ sweep, so use `lib/knots.scad` (no dependencies; BOSL2/Anchorscad not needed):
 Do NOT build knots from chained `hull()` of spheres or per-segment cylinders
 unless asked: it's slow, leaves facets at bends and creates self-overlap.
 
+## Building knots from elements
+`lib/knot_elements.scad` has the basic moves (bight, loop over/under, turn, straight,
+open_knot) returning control points; `chain()` them, then `rope(catmull(path))`. Full
+table and recipes: `docs/elements.md`. **Always** call `check_rope()` / `check_pair()`
+(they assert surface gap) and render the result: a path that looks like a knot can be
+a plain coil (e.g. two helix turns are not a clove hitch). Only claim a knot is
+correct if it's checked; mark recipes unverified otherwise.
+
 ## Joining two ropes = two separate solids
 1. Give each rope its own path and its own `rope()` call. **Never `union()` ropes.**
 2. Keep centreline distance between ropes > `r1 + r2` (add ~0.2–0.4 mm of clearance

@@ -5,7 +5,7 @@
 # Check: unknotted with the spar removed (a constrictor can be tied in the bight and
 # dropped over the end of a spar) - a weak check. Compare with a picture.
 #! expect unknot
-#! relax 400
+#! relax 1200
 #! speed 3
                 >
                 |

@@ -103,9 +103,9 @@ class D:
 # relaxation steps for knots that are drawn loose and need longer to pull snug
 RELAX = {'fishermans_knot': 500, 'double_fishermans': 2000, 'double_overhand': 700,
          'zeppelin_bend': 900, 'figure_eight_loop': 900, 'alpine_butterfly': 3000,
-         'man_harness': 700, 'handcuff_knot': 1500, 'firemans_chair': 1500,
+         'man_harness': 700, 'handcuff_knot': 3000, 'firemans_chair': 3000,
          'double_sheet_bend': 500, 'slip_knot': 500, 'noose': 500, 'highwaymans_hitch': 700,
-         'truckers_hitch': 2500, 'prusik': 500, 'constrictor': 400, 'cow_hitch': 400,
+         'truckers_hitch': 2500, 'prusik': 1500, 'constrictor': 1200, 'cow_hitch': 600,
          'marlinspike_hitch': 500}
 
 
@@ -363,7 +363,7 @@ save('firemans_chair', '''
 # =============================================================================
 d = D()
 d.post((-2, 10), (22, 10), layer=0)
-d.rope([(8, 30), (8, 4), (4, 4), (4, 20), (16, 20), (16, 4), (12, 4), (12, 30)],
+d.rope([(8, 26), (8, 4), (4, 4), (4, 14), (16, 14), (16, 4), (12, 4), (12, 26)],
        layers=[1, 1, -1, 2, -1, 1, 1])
 save('cow_hitch', '''
 # COW HITCH (lark's head) on a spar. Both ends come down the front of the spar; the
@@ -389,9 +389,9 @@ save('constrictor', '''
 ''', d)
 
 d = D()
-d.post((2, 20), (30, 20), layer=0)
-d.rope([(20, 44), (20, 14), (20, 2), (12, 2), (12, 14), (12, 26), (8, 26), (8, 8), (24, 8), (24, 30),
-        (18, 30), (18, 5), (18, -4), (14, -4), (14, 5), (14, 44)],
+d.post((2, 14), (30, 14), layer=0)
+d.rope([(20, 34), (20, 11), (20, 2), (12, 2), (12, 11), (12, 18), (8, 18), (8, 8), (24, 8), (24, 22),
+        (18, 22), (18, 5), (18, -2), (14, -2), (14, 5), (14, 34)],
        layers=[1, -2, -2, -2, 1, 1, -1, -1, -1, 2, 1, -3, -3, -3, 1])
 save('highwaymans_hitch', '''
 # HIGHWAYMAN'S HITCH on a spar (quick release). Three bights: the first goes up behind
@@ -403,7 +403,7 @@ save('highwaymans_hitch', '''
 #! expect unknot
 #! pin %s %s
 #! tails A0=6 A1=14
-''' % (d.cell(18, -4), d.cell(14, -4)), d)
+''' % (d.cell(18, -2), d.cell(14, -2)), d)
 
 d = D()
 d.post((14, -4), (14, 28), layer=1)
@@ -440,7 +440,7 @@ save('prusik', '''
 # Slipped knots
 # =============================================================================
 d = D()
-d.rope([(0, 12), (24, 12), (24, 4), (12, 4), (12, 20), (18, 20), (18, -10), (20, -10), (20, 30)], ou="UOUUO")
+d.rope([(0, 12), (24, 12), (24, 4), (12, 4), (12, 20), (18, 20), (18, -4), (20, -4), (20, 30)], ou="UOUUO")
 save('slip_knot', '''
 # SLIP KNOT. An overhand knot in which a bight of the SHORT end is pulled through
 # instead of the end itself: pulling the short end (bottom) spills the knot.
@@ -451,11 +451,11 @@ save('slip_knot', '''
 #! halves %s trefoil unknot
 #! pin %s %s
 #! tails A0=16 A1=6
-''' % (d.cell(19, -10), d.cell(18, -10), d.cell(20, -10)), d)
+''' % (d.cell(19, -4), d.cell(18, -4), d.cell(20, -4)), d)
 
 d = D()
-d.post((12, -6), (26, -6))
-d.rope([(0, 12), (24, 12), (24, 4), (12, 4), (12, 20), (18, 20), (18, -10), (20, -10), (20, 30)], ou="UOUOUUO")
+d.post((12, 0), (26, 0))
+d.rope([(0, 12), (24, 12), (24, 4), (12, 4), (12, 20), (18, 20), (18, -4), (20, -4), (20, 30)], ou="UOUOUUO")
 save('noose', '''
 # NOOSE (running knot) round a spar. The same structure as slip_knot.txt with the ends
 # swapped over: here the bight is made from the STANDING part (the long end, bottom),
@@ -466,12 +466,12 @@ save('noose', '''
 #! halves %s trefoil unknot
 #! post_radius 4
 #! tails A0=6 A1=16
-''' % d.cell(19, -10), d)
+''' % d.cell(19, -4), d)
 
 d = D()
-d.post((20, 52), (46, 52))
+d.post((20, 46), (44, 46))
 d.rope([(0, -12), (24, -12), (24, -4), (12, -4), (12, -20), (18, -20), (18, 0), (16, 0), (16, 10), (22, 10),
-        (22, 0), (20, 0), (20, -30), (40, -30), (40, 56), (26, 56), (26, 6), (12, 6), (12, 14), (32, 14),
+        (22, 0), (20, 0), (20, -24), (38, -24), (38, 50), (26, 50), (26, 6), (12, 6), (12, 14), (32, 14),
         (32, 28), (20, 28), (20, 24), (30, 24), (30, 36), (20, 36), (20, 40), (34, 40), (34, 32), (16, 32)],
        ou="UOUUO" + "O" + "U" + "OU" + "O" + "OUOOUUO")
 save('truckers_hitch', '''

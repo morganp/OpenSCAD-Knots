@@ -4,7 +4,7 @@
 # Check: unknotted when the loops are pulled out - a weak check. Compare with a picture.
 #! expect unknot
 #! pin 58,8 58,10 0,6 0,12
-#! relax 1500
+#! relax 3000
 #! speed 3
         +---+
         |   |

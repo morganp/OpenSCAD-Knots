@@ -7,7 +7,7 @@
 # would be a Tom fool's knot.
 #! expect unknot
 #! post_radius 3
-#! relax 1500
+#! relax 3000
 #! speed 3
         P
         |

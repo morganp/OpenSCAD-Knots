@@ -98,7 +98,10 @@ is *cut at the tip of the loop* and each piece must be a given knot.
 | Trucker's hitch (`truckers_hitch`) | A, post | A system built from the slip-knot and two-half-hitch patterns above. |
 
 All thirty also pass the mechanical checks: tightening changed no invariant, and no
-part overlaps another. Whipping and lashings are not modelled.
+part overlaps another. One blind spot: for a knot that is an unknot anyway (the hitches
+and bight-tied loops above), "no invariant changed" cannot notice a strand slipping
+through another, so those were also checked by eye in the renders. An early prusik came
+off its rope exactly this way under `#! speed 3` and was rebuilt at normal speed. Whipping and lashings are not modelled.
 
 ## Limitations
 - Knots are snug, not fully jammed tight: there is a 0.2-radius air gap everywhere so

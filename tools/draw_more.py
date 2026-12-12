@@ -105,12 +105,12 @@ RELAX = {'fishermans_knot': 500, 'double_fishermans': 2000, 'double_overhand': 7
          'zeppelin_bend': 900, 'figure_eight_loop': 900, 'alpine_butterfly': 3000,
          'man_harness': 700, 'handcuff_knot': 3000, 'firemans_chair': 3000,
          'double_sheet_bend': 500, 'slip_knot': 500, 'noose': 500, 'highwaymans_hitch': 700,
-         'truckers_hitch': 2500, 'prusik': 1500, 'constrictor': 1200, 'cow_hitch': 600,
+         'truckers_hitch': 2500, 'prusik': 3000, 'constrictor': 1200, 'cow_hitch': 600,
          'marlinspike_hitch': 500}
 
 
 # these let a strand slip through another at speed 3, so they take the slow road
-SLOW = {'double_fishermans', 'alpine_butterfly', 'truckers_hitch'}
+SLOW = {'double_fishermans', 'alpine_butterfly', 'truckers_hitch', 'prusik'}
 
 
 def save(name, head, d):
@@ -390,8 +390,8 @@ save('constrictor', '''
 
 d = D()
 d.post((2, 14), (30, 14), layer=0)
-d.rope([(20, 34), (20, 11), (20, 2), (12, 2), (12, 11), (12, 18), (8, 18), (8, 8), (24, 8), (24, 22),
-        (18, 22), (18, 5), (18, -2), (14, -2), (14, 5), (14, 34)],
+d.rope([(20, 34), (20, 12), (20, 6), (12, 6), (12, 12), (12, 18), (8, 18), (8, 10), (24, 10), (24, 22),
+        (18, 22), (18, 8), (18, 2), (14, 2), (14, 8), (14, 34)],
        layers=[1, -2, -2, -2, 1, 1, -1, -1, -1, 2, 1, -3, -3, -3, 1])
 save('highwaymans_hitch', '''
 # HIGHWAYMAN'S HITCH on a spar (quick release). Three bights: the first goes up behind
@@ -403,7 +403,7 @@ save('highwaymans_hitch', '''
 #! expect unknot
 #! pin %s %s
 #! tails A0=6 A1=14
-''' % (d.cell(18, -2), d.cell(14, -2)), d)
+''' % (d.cell(18, 2), d.cell(14, 2)), d)
 
 d = D()
 d.post((14, -4), (14, 28), layer=1)
@@ -421,8 +421,8 @@ save('marlinspike_hitch', '''
 
 d = D()
 d.rope([(0, 20), (38, 20)], layers=[0])
-d.rope([(16, 40), (16, 10), (14, 10), (14, 26), (12, 26), (12, 10), (10, 10), (10, 30), (28, 30),
-        (28, 10), (26, 10), (26, 26), (24, 26), (24, 10), (22, 10), (22, 40)],
+d.rope([(16, 36), (16, 14), (14, 14), (14, 24), (12, 24), (12, 14), (10, 14), (10, 26), (28, 26),
+        (28, 14), (26, 14), (26, 24), (24, 24), (24, 14), (22, 14), (22, 36)],
        layers=[1, 1, -1, -1, 1, 1, -1, 2, -1, 1, 1, 1, -1, 1, 1])
 save('prusik', '''
 # PRUSIK. A thin cord (rope B, the two ends at the bottom are the two sides of a
@@ -432,8 +432,8 @@ save('prusik', '''
 #
 # Check: each rope on its own is unknotted - a weak check. Compare with a picture.
 #! expect_each unknot
-#! radius A 1.3
-#! radius B 0.6
+#! radius A 1.2
+#! radius B 0.8
 ''', d)
 
 # =============================================================================

@@ -6,7 +6,8 @@
 # check; the weave (over one, under the next) is what is drawn. Compare with a picture.
 #! expect unknot
 #! post_radius 3
-#! relax 2000
+#! relax 700
+#! speed 3
               +---+   +---+
               |   |   |   |
               |   |   |   |
@@ -27,13 +28,7 @@
                   |   |
                   |   |
                   |   |
-                  |   |
-                  |   |
-                  |   |
-                  |   |
             P-----|---------P
-                  |   |
-                  |   |
                   |   |
                   |   |
                   |   |

@@ -20,8 +20,7 @@ Do NOT build knots from chained `hull()` of spheres or per-segment cylinders
 unless asked: it's slow, leaves facets at bends and creates self-overlap.
 
 ## Ready-made scouting knots
-`lib/scout_knots.scad` has ten: overhand, figure_eight, reef, sheet_bend, bowline, clove_hitch,
-round_turn_two_half_hitches, taut_line_hitch, timber_hitch, sheepshank - `scout_knot(name, r)`.
+`lib/scout_knots.scad` has thirty (names in `KNOT_NAMES`, list in `docs/knots.md`) - `scout_knot(name, r)`.
 What is and is not proven about each is in `docs/knots.md`: **quote it, don't overstate it**.
 
 ## Adding a knot: diagram -> verify -> tighten (preferred)
@@ -37,6 +36,11 @@ What is and is not proven about each is in `docs/knots.md`: **quote it, don't ov
    (no `--render`, it drops colours). If the shape is stretched, move the diagram's columns closer;
    if a loop collapses, put a post through it or `#! pin` it.
 Unknot-type hitches (clove hitch, sheepshank) are only weakly checked by the polynomial; say so.
+For big diagrams use `tools/draw_more.py` (way-points plus `ou="OUO.."` or `layers=[..]`).
+Stronger checks for knots that are unknots as a whole: `#! expect_each` (each rope alone) and
+`#! halves col,row a b` (cut a bight-tied loop at its tip). A knot whose structure is "layered"
+(every strand at one height) is not a knot: it falls apart, so real ones must weave.
+Builds are cached per diagram in `tools/.cache`; a full rebuild takes about 15 minutes.
 
 ## Building knots from elements
 `lib/knot_elements.scad` has the basic moves (bight, loop over/under, turn, straight,

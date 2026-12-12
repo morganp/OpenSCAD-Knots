@@ -2,3 +2,4 @@
 *.png
 !docs/*.png
 __pycache__/
+tools/.cache/

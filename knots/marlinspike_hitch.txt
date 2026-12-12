@@ -5,7 +5,8 @@
 # Check: unknotted with the spike removed - a weak check. Compare with a picture.
 #! expect unknot
 #! post_radius 1.6
-#! relax 1500
+#! relax 500
+#! speed 3
                     P
                     |
                     |

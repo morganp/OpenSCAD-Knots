@@ -7,7 +7,8 @@
 #! expect_each unknot
 #! radius A 1.3
 #! radius B 0.6
-#! relax 1500
+#! relax 500
+#! speed 3
           +-+ +-+     +-+ +-+
           | | | |     | | | |
           | | | |     | | | |

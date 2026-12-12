@@ -8,7 +8,8 @@
 # Ashley's), which differ in how the two overhands thread each other. Compare with a
 # picture.
 #! expect_each trefoil
-#! relax 2500
+#! relax 900
+#! speed 3
               >
               |
               |

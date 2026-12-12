@@ -4,7 +4,8 @@
 # Check: unknotted with the spar removed - true of every hitch that can be tied in the
 # bight, so a weak check. Compare with a picture.
 #! expect unknot
-#! relax 1000
+#! relax 400
+#! speed 3
       +---+   +---+
       |   |   |   |
       |   |   |   |

@@ -4,7 +4,8 @@
 #
 # No knot-type prediction for this one: it is the sheet bend diagram with one more turn
 # drawn in. Compare with a picture.
-#! relax 1500
+#! relax 500
+#! speed 3
       >
       |
   +---|-----+

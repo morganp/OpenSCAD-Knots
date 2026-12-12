@@ -32,6 +32,8 @@ Directives:
   #! radius A 0.8            radius of one rope, relative to the others
   #! pin 6,5 44,3            cells (col,row from top-left) held still while relaxing
   #! relax 600               relaxation steps (default 500; 0 = keep the boxy lift)
+  #! speed 3                 smoothing passes per collision pass: long slack ropes
+                             pull snug sooner (the invariant check still guards it)
   #! expect trefoil          knot type of the ropes with the posts removed and every
                              rope end carried away behind the diagram
   #! join A0-B0 A1-B1        for `expect`: which rope ends are joined (0 = first end
@@ -174,7 +176,7 @@ def parse(path):
     k = {"name": os.path.splitext(os.path.basename(path))[0], "rows": len(g),
          "ropes": ropes, "post_radius": 2.5, "relax": 500, "tail": 9.0, "expect": None,
          "join": None, "pins": [],
-         "expect_each": None, "halves": [], "tails": {}}
+         "expect_each": None, "speed": 1, "halves": [], "tails": {}}
     for key, args in directives:
         if key == "post_radius":
             k["post_radius"] = float(args[0])
@@ -184,6 +186,8 @@ def parse(path):
                     r["radius"] = float(args[1])
         elif key == "relax":
             k["relax"] = int(args[0])
+        elif key == "speed":
+            k["speed"] = int(args[0])
         elif key == "tail":
             k["tail"] = float(args[0])
         elif key == "expect":
@@ -338,7 +342,7 @@ def _collide(ropes, posts, post_r, spacing, gap, passes=3):
             off += len(c["P"])
 
 
-def relax(curves, iters, gap=GAP, coarse=1.0, fine=0.4, log=None):
+def relax(curves, iters, gap=GAP, coarse=1.0, fine=0.4, log=None, speed=1):
     ropes = [c for c in curves if not c["post"]]
     posts = [c for c in curves if c["post"]]
     target = [p["radius"] for p in posts]
@@ -356,7 +360,8 @@ def relax(curves, iters, gap=GAP, coarse=1.0, fine=0.4, log=None):
     grow = max(1, int(max(target, default=0) / 0.02))
     for it in range(max(iters, grow if posts else 0)):
         if it < iters:
-            smooth(0.5)
+            for _ in range(speed):
+                smooth(0.5)
         post_r = [min(t, r + 0.02) for t, r in zip(target, post_r)]
         _collide(ropes, posts, post_r, coarse, gap)
         if it % 4 == 3:
@@ -770,7 +775,7 @@ def build_one(path, log=print):
                                (k["name"], k["expect"], name0, fmt_poly(v0) if v0 else "-"))
         status = "matches " + k["expect"]
     if k["relax"] > 0:
-        relax(curves, k["relax"])
+        relax(curves, k["relax"], speed=k["speed"])
         sig1, _, v1, name1 = analyse(curves, k)
         if sig1 != sig0 or v1 != v0:
             raise DiagramError("%s: relaxation changed the knot (a strand passed through another)" % k["name"])
@@ -849,11 +854,20 @@ def write_scad(results, out):
 
 def _build_job(f):
     """One knot in a worker process: -> (result, log lines) or an error string."""
+    import hashlib, pickle
     lines = []
+    here = os.path.dirname(os.path.abspath(__file__))
+    key = hashlib.sha1(open(f, "rb").read() + open(os.path.abspath(__file__), "rb").read()).hexdigest()
+    cache = os.path.join(here, ".cache", os.path.basename(f) + "." + key[:16])
+    if os.path.exists(cache):                 # same diagram, same tool: reuse the result
+        return pickle.load(open(cache, "rb"))
     try:
-        return build_one(f, log=lines.append), lines, None
+        out = (build_one(f, log=lines.append), lines, None)
     except (DiagramError, ArithmeticError, AssertionError) as e:
         return None, lines, "%s: %s" % (f, e)
+    os.makedirs(os.path.dirname(cache), exist_ok=True)
+    pickle.dump(out, open(cache, "wb"))
+    return out
 
 
 def main():

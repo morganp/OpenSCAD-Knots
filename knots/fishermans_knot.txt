@@ -8,7 +8,8 @@
 #! expect_each trefoil
 #! expect unknot
 #! join A0-B0
-#! relax 1500
+#! relax 500
+#! speed 3
           > >
           | |
           | |

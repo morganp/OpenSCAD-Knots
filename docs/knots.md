@@ -1,4 +1,4 @@
-# The ten scouting knots in `lib/scout_knots.scad`
+# The knots in `lib/scout_knots.scad`
 
 ![contact sheet](contact_sheet.png)
 
@@ -50,6 +50,56 @@ figure-eight, reef, half hitches, taut-line and timber hitch, but for the clove 
 and sheepshank the rope alone is unknotted, so their correctness rests on the drawn
 crossing pattern. Nothing here has been checked against a physical rope.
 
+## Twenty more knots
+
+![more knots](contact_sheet_2.png)
+
+These are drawn from way-points by `tools/draw_more.py`. Two further checks are used:
+*each rope on its own* must be a given knot, and for a loop tied in the bight the rope
+is *cut at the tip of the loop* and each piece must be a given knot.
+
+**Checked against a knot type predicted beforehand**
+
+| Knot (`name`) | Parts | Check |
+|---|---|---|
+| Fisherman's (`fishermans_knot`) | A, B | Each rope alone is an overhand; with A's short end joined to B's standing part everything pulls out to the unknot. |
+| Double fisherman's (`double_fishermans`) | A, B | Each rope alone is a double overhand (cinquefoil); same pull-out test. |
+| Double overhand (`double_overhand`) | A | Cinquefoil. |
+| Carrick bend (`carrick_bend`) | A, B | Joined end to end it is the carrick mat, knot 8₁₈. Kept flat on purpose. |
+| Figure-eight loop (`figure_eight_loop`) | A, post | Cut at the loop tip, both strands are figure-eight knots. |
+| Two half hitches (`two_half_hitches`) | A, post | Granny knot with the post removed. |
+| Slip knot (`slip_knot`), noose (`noose`) | A (+ post) | Unknotted as a whole; cut at the bight, one piece is an overhand. The two differ only in which end is the long, loaded one. |
+
+**Checked, but the check cannot tell the knot from its near relatives**
+
+| Knot | Parts | Check and caveat |
+|---|---|---|
+| Zeppelin bend (`zeppelin_bend`) | A, B | Each rope is an overhand and the two are mirror images, built from the "6 and 9" method. Hunter's and Ashley's bends would pass the same check. |
+| Alpine butterfly (`alpine_butterfly`) | A | Unknotted as a whole; cut at the loop tip, both pieces are overhands. Built from the hand-wrap method; a first drawing failed this check and was discarded. |
+
+**Only the weak check (unknotted when pulled out or taken off the spar) - compare with a picture**
+
+| Knot | Parts | Built from |
+|---|---|---|
+| Cow hitch (`cow_hitch`) | A, post | Both ends down the front, bridge across them. |
+| Constrictor (`constrictor`) | A, post | Clove hitch with the ends half-knotted under the riding turn. |
+| Highwayman's hitch (`highwaymans_hitch`) | A, post | Three bights, each through the last. |
+| Marlinspike hitch (`marlinspike_hitch`) | A, post | Spike over, under, over the loop and standing part. |
+| Prusik (`prusik`) | A (thick rope), B (cord) | Cow hitch with two turns each side. |
+| Man harness (`man_harness`) | A, post | Far side of a loop pulled over the standing part and under the near side. |
+| Handcuff knot (`handcuff_knot`) | A, post | Two same-way turns, each pulled through the other. |
+| Fireman's chair (`firemans_chair`) | A | Handcuff knot plus a half hitch round each loop. |
+
+**No knot-type check**
+
+| Knot | Parts | Note |
+|---|---|---|
+| Double sheet bend (`double_sheet_bend`) | A, B | The verified sheet bend with one more turn drawn in. |
+| Trucker's hitch (`truckers_hitch`) | A, post | A system built from the slip-knot and two-half-hitch patterns above. |
+
+All thirty also pass the mechanical checks: tightening changed no invariant, and no
+part overlaps another. Whipping and lashings are not modelled.
+
 ## Limitations
 - Knots are snug, not fully jammed tight: there is a 0.2-radius air gap everywhere so
   parts stay separate.
@@ -68,4 +118,7 @@ crossing pattern. Nothing here has been checked against a physical rope.
 3. `tools/check.sh` rebuilds `lib/knot_data.scad`, verifies every knot and exports every
    part with OpenSCAD.
 
-`tools/draw_hitches.py` regenerates the larger diagrams on a grid.
+`tools/draw_hitches.py` and `tools/draw_more.py` regenerate the larger diagrams; the
+second takes way-points and an over/under letter per crossing, and refuses a miscount.
+Long slack knots need more `#! relax` steps; `#! speed 3` tightens faster but is
+rejected by the invariant check if a strand slips through another.

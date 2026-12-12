@@ -7,7 +7,8 @@
 #! expect unknot
 #! pin 16,0 12,0
 #! tails A0=6 A1=14
-#! relax 2000
+#! relax 700
+#! speed 3
             +---+
             |   |
             |   |

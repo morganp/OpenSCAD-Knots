@@ -101,18 +101,24 @@ class D:
 
 
 # relaxation steps for knots that are drawn loose and need longer to pull snug
-RELAX = {'fishermans_knot': 1500, 'double_fishermans': 2000, 'double_overhand': 2000,
-         'zeppelin_bend': 2500, 'figure_eight_loop': 2500, 'alpine_butterfly': 2500,
-         'man_harness': 2000, 'handcuff_knot': 2000, 'firemans_chair': 2500,
-         'double_sheet_bend': 1500, 'slip_knot': 1500, 'noose': 1500, 'highwaymans_hitch': 2000,
-         'truckers_hitch': 2500, 'prusik': 1500, 'constrictor': 1000, 'cow_hitch': 1000,
-         'marlinspike_hitch': 1500}
+RELAX = {'fishermans_knot': 500, 'double_fishermans': 2000, 'double_overhand': 700,
+         'zeppelin_bend': 900, 'figure_eight_loop': 900, 'alpine_butterfly': 3000,
+         'man_harness': 700, 'handcuff_knot': 1500, 'firemans_chair': 1500,
+         'double_sheet_bend': 500, 'slip_knot': 500, 'noose': 500, 'highwaymans_hitch': 700,
+         'truckers_hitch': 2500, 'prusik': 500, 'constrictor': 400, 'cow_hitch': 400,
+         'marlinspike_hitch': 500}
+
+
+# these let a strand slip through another at speed 3, so they take the slow road
+SLOW = {'double_fishermans', 'alpine_butterfly', 'truckers_hitch'}
 
 
 def save(name, head, d):
     head = head.strip('\n')
     if name in RELAX:
         head += '\n#! relax %d' % RELAX[name]
+        if name not in SLOW:
+            head += '\n#! speed 3'
     open(os.path.join(OUT, name + '.txt'), 'w').write(head + '\n' + d.text() + '\n')
 
 
@@ -254,11 +260,11 @@ save('zeppelin_bend', '''
 # Loops
 # =============================================================================
 d = D()
-d.post((38, 2), (38, 14))
-d, tip = doubled([(0, 12), (24, 12), (24, 4), (12, 4), (12, 20), (4, 20), (4, 8), (46, 8)], "OUOU",
+d.post((30, 2), (30, 14))
+d, tip = doubled([(0, 12), (24, 12), (24, 4), (12, 4), (12, 20), (4, 20), (4, 8), (36, 8)], "OUOU",
                  d=d, post=lambda new: False)
 # the spar goes over one leg of the eye and under the other
-d.force(38, 7, '-'); d.force(38, 9, '|')
+d.force(30, 7, '-'); d.force(30, 9, '|')
 save('figure_eight_loop', '''
 # FIGURE-EIGHT LOOP (figure-eight on a bight). A figure-eight knot tied with the rope
 # doubled; the doubled end is the loop. Shown round a spar, which keeps the eye open.
@@ -274,8 +280,8 @@ d = D()
 # palm strands s3, s1, s2 at x = 4, 12, 20 (height 1); the strands round the back of the
 # hand at x = 8, 16 (height 0); the bight goes out over everything (4) and comes back
 # between the palm strands and the hand (0.5)
-pts = [(12, 52), (12, 6), (16, 6), (16, 46), (20, 46), (20, 40), (-2, 40), (-2, 32), (32, 32), (32, 30),
-       (-4, 30), (-4, 22), (20, 22), (20, 6), (20, 2), (8, 2), (8, 46), (4, 46), (4, -4)]
+pts = [(12, 52), (12, 16), (16, 16), (16, 46), (20, 46), (20, 40), (-2, 40), (-2, 32), (32, 32), (32, 30),
+       (-4, 30), (-4, 22), (20, 22), (20, 16), (20, 12), (8, 12), (8, 46), (4, 46), (4, 2)]
 lay = [1, 0, 0, 0, 1, 4, 4, 0.5, 0.5, 0.5, 4, 4, 1, 0, 0, 0, 0, 1]
 d.rope(pts, layers=lay)
 save('alpine_butterfly', '''
@@ -294,8 +300,8 @@ save('alpine_butterfly', '''
 ''' % (d.cell(32, 31), d.cell(32, 30), d.cell(32, 32)), d)
 
 d = D()
-d.post((6, 28), (22, 28), layer=-1.25)
-d.rope([(-6, 20), (20, 20), (20, 4), (16, 4), (16, 16), (16, 24), (16, 34), (12, 34), (12, 16), (12, 4),
+d.post((6, 24), (22, 24), layer=-1.25)
+d.rope([(-6, 20), (20, 20), (20, 4), (16, 4), (16, 16), (16, 22), (16, 28), (12, 28), (12, 16), (12, 4),
         (8, 4), (8, 12), (32, 12)],
        layers=[0, 0, 0, 3, -1.5, -1.5, -1, -1, 3, 0, 0, 2])
 save('man_harness', '''

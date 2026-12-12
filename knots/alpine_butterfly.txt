@@ -8,10 +8,14 @@
 # overhands. A first drawing of this knot failed that check and was thrown away.
 # The check does not tell it from other loops with the same property.
 #! expect unknot
-#! halves 36,35 trefoil trefoil
-#! pin 36,34 36,36
-#! relax 2500
+#! halves 36,29 trefoil trefoil
+#! pin 36,28 36,30
+#! relax 3000
         >
+        |
+        |
+        |
+        |
         |
         |
         |
@@ -22,16 +26,6 @@
         |   |           |
         |   |           |
         |   |   +---+   |
-        |   |   |   |   |
-        |   |   |   |   |
-        |   |   |   |   |
-        |   |   |   |   |
-        |   |   |   |   |
-        |   |   |   |   |
-        |   |   |   |   |
-        |   |   |   |   |
-        |   |   |   |   |
-        |   |   |   |   |
         |   |   |   |   |
         |   |   |   |   |
         |   |   |   |   |

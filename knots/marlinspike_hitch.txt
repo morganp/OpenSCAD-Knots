@@ -1,0 +1,41 @@
+# MARLINSPIKE HITCH. A loop is laid on top of the standing part and the spike goes over
+# one side of the loop, under the standing part and over the other side. Pulling on the
+# rope grips the spike; pull the spike out and the hitch vanishes.
+#
+# Check: unknotted with the spike removed - a weak check. Compare with a picture.
+#! expect unknot
+#! post_radius 1.6
+#! relax 1500
+                    P
+                    |
+                    |
+                    |
+                    |
+                    |
+                    |
+                    |
+              +-----|-----+
+              |     |     |
+              |     |     |
+              |     |     |
+              |     |     |
+              |     |     |
+              |     |     |
+              |     |     |
+              +-----------|----------->
+                    |     |
+                    |     |
+                    |     |
+                    |     |
+                    |     |
+                    |     |
+                    |     |
+>-------------------|-----+
+                    |
+                    |
+                    |
+                    |
+                    |
+                    |
+                    |
+                    P

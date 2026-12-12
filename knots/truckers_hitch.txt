@@ -1,0 +1,95 @@
+# TRUCKER'S HITCH. From the anchor end (top left): a slipped overhand makes a loop in
+# the standing part; the rope goes down round the hook (the spar), back up through the
+# loop - which then works as a pulley - down again, and is made fast with two half
+# hitches round the line.
+#
+# No knot-type prediction for the whole system. Its parts are the checked patterns of
+# slip_knot.txt and two_half_hitches.txt.
+#! relax 2500
+                    +-------------------+
+                    |                   |
+                    |                   |
+                    |                   |
+                    |                   |
+                    |                   |
+                    |                   |
+                    |                   |
+                    |                   |
+                    |                   |
+            +-----+ |                   |
+            |     | |                   |
+            |     | |                   |
+            |     | |                   |
+            |     | |                   |
+            |     | |                   |
+            |     | |                   |
+            |     | |                   |
+>-----------------|-|---+               |
+            |     | |   |               |
+            |     | |   |               |
+            |     | |   |               |
+            |     | |   |               |
+            |     | |   |               |
+            |     | |   |               |
+            |     | |   |               |
+            +-----------+               |
+                  | |                   |
+                  | |                   |
+                  | |                   |
+                +-+ +-+                 |
+                |     |                 |
+                |     |                 |
+                |     |                 |
+                |     |                 |
+                |     |                 |
+            +---|---------+             |
+            |   |     |   |             |
+            |   |     |   |             |
+            |   |     |   |             |
+            |   +-----+   |             |
+            |             |             |
+            |             |             |
+            |             |             |
+            +-------------------+       |
+                          |     |       |
+                          |     |       |
+                          |     |       |
+                          |     |       |
+                          |     |       |
+                          |     |       |
+                          |     |       |
+                          |     |       |
+                          |     |       |
+                    +-----|---+ |       |
+                    |     |   | |       |
+                    |     |   | |       |
+                    |     |   | |       |
+                    +---------|-+       |
+                          |   |         |
+                          |   |         |
+                          |   |         |
+                >-------------|---+     |
+                          |   |   |     |
+                          |   |   |     |
+                          |   |   |     |
+                    +---------+   |     |
+                    |     |       |     |
+                    |     |       |     |
+                    |     |       |     |
+                    +-----|-------+     |
+                          |             |
+                          |             |
+                          |             |
+                          |             |
+                          |             |
+                          |             |
+                          |             |
+                          |             |
+                          |             |
+                          |             |
+                          |             |
+                    P-------------------|-----P
+                          |             |
+                          |             |
+                          |             |
+                          +-------------+

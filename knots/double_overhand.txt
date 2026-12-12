@@ -1,0 +1,49 @@
+# DOUBLE OVERHAND. Two turns, then the end back through both: a bulkier stopper, and
+# each half of a double fisherman's.
+#! expect cinquefoil
+#! relax 2000
+        >
+        |
+        |
+        |
+        |
+        |
+        |
+        |
+  +-----|-----+
+  |     |     |
+  | +---------+
+  | |   |
+  | +---|-----+
+  |     |     |
++-|-----------+
+| |     |
+| |     |
+| |     |
+| +-----+
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+|
+>

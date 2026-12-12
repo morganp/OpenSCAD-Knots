@@ -1,0 +1,35 @@
+# CONSTRICTOR KNOT on a spar. A clove hitch (clove_hitch.txt) with one more tuck: the
+# end crosses over the standing part and then passes under both the riding turn and the
+# standing part, so the two ends are half-knotted beneath the riding turn.
+#
+# Check: unknotted with the spar removed (a constrictor can be tied in the bight and
+# dropped over the end of a spar) - a weak check. Compare with a picture.
+#! expect unknot
+#! relax 1000
+                >
+                |
+                |
+                |
+      +-----+   |   +---+
+      |     |   |   |   |
+      |     |   |   |   |
+      |     |   |   |   |
+      |     |   |   |   |
+      |     |   |   |   |
+P-----------|---|---|---------P
+      |     |   |   |   |
+      |   +-|---+   |   |
+      |   | |       |   |
+      +-------------+   |
+          | |           |
+          | |           |
+          | |           |
+          +-------------+
+            |
+            |
+            |
+            |
+            |
+            |
+            |
+            >

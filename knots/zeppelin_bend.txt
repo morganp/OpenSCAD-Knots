@@ -1,0 +1,66 @@
+# ZEPPELIN BEND, from the "6 and 9" method. Rope A makes a 6 (end over its standing
+# part), rope B a 9 (end under its standing part); the 6 is laid on the 9. A's end goes
+# behind both loops and up through the middle, B's end in front and down through the
+# middle. Standing parts leave up and down, the ends left and right.
+#
+# Check: each rope on its own is an overhand (trefoil), and the two are mirror images.
+# That does NOT tell a Zeppelin from the other interlocked-overhand bends (Hunter's,
+# Ashley's), which differ in how the two overhands thread each other. Compare with a
+# picture.
+#! expect_each trefoil
+#! relax 2500
+              >
+              |
+              |
+              |
+              |
+              |
+              |
+              |
+              |
+              |
+              |
+              |
+              |
+              |
+              |
+              |
+              |
+              |
+              |
+              |
+  +---------------------------+
+  |           |               |
+  |           | +-------------|-+
+  |           | |             | |
+  |           | |             | |
+  |           | |             | |
+  +-----------|-|----------------------------->
+              | |             | |
+>-------------|-|---------------------------+
+              | |             | |           |
+              | |             | |           |
+              | |             | |           |
+              +---------------+ |           |
+                |               |           |
+                +---------------|-----------+
+                                |
+                                |
+                                |
+                                |
+                                |
+                                |
+                                |
+                                |
+                                |
+                                |
+                                |
+                                |
+                                |
+                                |
+                                |
+                                |
+                                |
+                                |
+                                |
+                                >

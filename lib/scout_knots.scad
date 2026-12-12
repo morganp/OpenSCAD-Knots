@@ -23,7 +23,7 @@ module scout_knot(name, r = 2.5, posts = true, sides = 20) {
     k = knot_data(name);
     assert(!is_undef(k), str("unknown knot \"", name, "\" - one of ", KNOT_NAMES));
     for (c = k) if (posts || !c[1])
-        ropes_part(c[0], _knot_colour(c[0]))
+        ropes_part(c[1] ? "post" : c[0], _knot_colour(c[1] ? "post" : c[0]))
             rope([for (p = c[3]) p * r], c[2] * r, sides = c[1] ? 48 : sides);
 }
 

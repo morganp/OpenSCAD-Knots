@@ -1,0 +1,22 @@
+# TWO HALF HITCHES. Once round the post, then two half hitches round the standing part,
+# both made the same way (a clove hitch on the standing part).
+#
+# Check: with the post pulled out this is a granny knot.
+#! post_radius 2.5
+#! expect granny
+    P
+    |
+    |
+    |         ^
+    |         |
+    |     /-\ | /-\
+    |     | | | | |
+    |     | | | | |
+  /---------|-|-|--------<
+  \-|--\  | | | | |
+    |  |  \-----/ |
+    |  \----/ |   |
+    |         \---/
+    |
+    |
+    P

@@ -1,0 +1,34 @@
+# COW HITCH (lark's head) on a spar. Both ends come down the front of the spar; the
+# bight goes over the top, down the back, and its bridge crosses in front of both ends.
+#
+# Check: unknotted with the spar removed - true of every hitch that can be tied in the
+# bight, so a weak check. Compare with a picture.
+#! expect unknot
+#! relax 1000
+      +---+   +---+
+      |   |   |   |
+      |   |   |   |
+      |   |   |   |
+      |   |   |   |
+      |   |   |   |
+P---------|---|---------P
+      |   |   |   |
+      |   |   |   |
+      |   |   |   |
+      |   |   |   |
+      |   |   |   |
+      |   |   |   |
+      |   |   |   |
+      |   |   |   |
+      |   |   |   |
+      +-----------+
+          |   |
+          |   |
+          |   |
+          |   |
+          |   |
+          |   |
+          |   |
+          |   |
+          |   |
+          >   >

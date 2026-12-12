@@ -1,0 +1,36 @@
+# FIREMAN'S CHAIR KNOT. A handcuff knot (handcuff_knot.txt) with each end then tied in
+# a half hitch round the neck of the loop next to it, which locks the loop sizes.
+#
+# Check: unknotted when the loops are pulled out - a weak check. Compare with a picture.
+#! expect unknot
+#! pin 58,8 58,10 0,6 0,12
+#! relax 2500
+        +---+
+        |   |
+        |   |     +---------------+             +-+
+        |   |     |               |             | |
+        |   |     |               |             | |
+        |   |     |               |             | |
++-----------|---------------------|---------+   | |
+|       |   |     |               |         |   | |
+|       |   |     |               +---------|---|---------+
+|       |   |     |                         |   | |       |
+|       |   |     |               +---------|---|---------+
+|       |   |     |               |         |   | |
++-----------|---------------------|---------------+
+        |   |     |               |         |   |
+        |   |     |               |         |   |
+        |   |     |               |         |   |
+        |   |     +-------------------------+   |
+        |   |                     |             |
+        |   |                     |             |
+        |   |                     |             |
+        +-------------------------+             |
+            |                                   |
+            |                                   |
+            |                                   |
+            |                                   >
+            |
+            |
+            |
+            >

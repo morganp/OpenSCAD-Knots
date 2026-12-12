@@ -1,0 +1,44 @@
+# FISHERMAN'S KNOT. The two ropes lie side by side, pointing opposite ways. Each end
+# ties an overhand knot round the other rope's standing part; the other rope runs
+# through that knot alongside the end that tied it. Pulled, the two knots slide together.
+#
+# Checks: each rope on its own is an overhand (trefoil). Joining A's short end to B's
+# standing part (they leave A's knot side by side) turns A's knot into a slipped
+# overhand that pulls out, and likewise for B, so that closure must be the unknot.
+#! expect_each trefoil
+#! expect unknot
+#! join A0-B0
+#! relax 1500
+          > >
+          | |
+          | |
+          | |
+          | |
+          | |
+      +-------+
+      |   | | |
+      |   | | |
+      |   | | |
+  +-------|-|-+
+  |   |   | |
+  |   |   | |
+  |   |   | |
+  |   +---+ |
+  |         |
+  |         |
+  |         |
+  | +---+   |
+  | |   |   |
+  | |   |   |
+  | |   |   |
++-|-|-------+
+| | |   |
+| | |   |
+| | |   |
++-------+
+  | |
+  | |
+  | |
+  | |
+  | |
+  > >

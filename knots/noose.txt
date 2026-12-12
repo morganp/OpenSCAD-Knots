@@ -1,0 +1,51 @@
+# NOOSE (running knot) round a spar. The same structure as slip_knot.txt with the ends
+# swapped over: here the bight is made from the STANDING part (the long end, bottom),
+# so a pull on it draws the loop tight round the spar.
+#
+# Check: as for the slip knot.
+#! expect unknot
+#! halves 19,0 trefoil unknot
+#! post_radius 4
+#! tails A0=6 A1=16
+#! relax 1500
+                  +-+
+                  | |
+                  | |
+                  | |
+            P-----|-------P
+                  | |
+                  | |
+                  | |
+                  | |
+                  | |
+                  | |
+                  | |
+                  | |
+                  | |
+            +-----------+
+            |     | |   |
+            |     | |   |
+            |     | |   |
+            |     | |   |
+            |     | |   |
+            |     | |   |
+            |     | |   |
+>-----------------|-|---+
+            |     | |
+            |     | |
+            |     | |
+            |     | |
+            |     | |
+            |     | |
+            |     | |
+            +-----+ |
+                    |
+                    |
+                    |
+                    |
+                    |
+                    |
+                    |
+                    |
+                    |
+                    >

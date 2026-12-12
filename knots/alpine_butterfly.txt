@@ -1,0 +1,70 @@
+# ALPINE BUTTERFLY, from the hand-wrap method. Three turns across the palm, the
+# second laid at the fingertips and the third back by the thumb. The fingertip turn is
+# picked up, carried over the other two and tucked back under them; that bight is the
+# loop (pointing right here). The standing parts leave top and bottom.
+#
+# Check: the whole rope is unknotted (it is tied in the bight), and cut at the tip of
+# the loop each piece is an overhand (trefoil) - the butterfly is two interlocked
+# overhands. A first drawing of this knot failed that check and was thrown away.
+# The check does not tell it from other loops with the same property.
+#! expect unknot
+#! halves 36,35 trefoil trefoil
+#! pin 36,34 36,36
+#! relax 2500
+        >
+        |
+        |
+        |
+        |
+        |
+        |   +-----------+
+        |   |           |
+        |   |           |
+        |   |           |
+        |   |   +---+   |
+        |   |   |   |   |
+        |   |   |   |   |
+        |   |   |   |   |
+        |   |   |   |   |
+        |   |   |   |   |
+        |   |   |   |   |
+        |   |   |   |   |
+        |   |   |   |   |
+        |   |   |   |   |
+        |   |   |   |   |
+        |   |   |   |   |
+        |   |   |   |   |
+        |   |   |   |   |
+        |   |   |   |   |
+        |   |   |   |   |
++-----------------------+
+|       |   |   |   |
+|       |   |   |   |
+|       |   |   |   |
+|       |   |   |   |
+|       |   |   |   |
+|       |   |   |   |
+|       |   |   |   |
++-------|-------|-------------------+
+        |   |   |   |               |
+  +-----|-------|-------------------+
+  |     |   |   |   |
+  |     |   |   |   |
+  |     |   |   |   |
+  |     |   |   |   |
+  |     |   |   |   |
+  |     |   |   |   |
+  |     |   |   |   |
+  +---------------------+
+        |   |   |   |   |
+        |   |   |   |   |
+        |   |   |   |   |
+        |   |   |   |   |
+        |   |   |   |   |
+        +---+   |   +---+
+                |
+                |
+                |
+                |
+                |
+                >

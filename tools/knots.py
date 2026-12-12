@@ -36,6 +36,10 @@ Directives:
                              rope end carried away behind the diagram
   #! join A0-B0 A1-B1        for `expect`: which rope ends are joined (0 = first end
                              in reading order, 1 = the other); default each rope to itself
+  #! expect_each trefoil     knot type of every rope on its own (the others removed)
+  #! halves 6,5 trefoil unknot   cut rope at this cell (the tip of a loop): the knot
+                             types of the two pieces, in either order
+  #! tails A0=16 A1=6        free-end length per rope end, overriding `tail`
 """
 import argparse, math, os, sys
 import numpy as np
@@ -169,7 +173,8 @@ def parse(path):
             r["name"] = "post%d" % (i + 1)
     k = {"name": os.path.splitext(os.path.basename(path))[0], "rows": len(g),
          "ropes": ropes, "post_radius": 2.5, "relax": 500, "tail": 9.0, "expect": None,
-         "join": None, "pins": []}
+         "join": None, "pins": [],
+         "expect_each": None, "halves": [], "tails": {}}
     for key, args in directives:
         if key == "post_radius":
             k["post_radius"] = float(args[0])
@@ -185,6 +190,14 @@ def parse(path):
             k["expect"] = args[0]
         elif key == "join":
             k["join"] = [tuple(a.split("-")) for a in args]
+        elif key == "expect_each":
+            k["expect_each"] = args[0]
+        elif key == "halves":
+            k["halves"].append((tuple(int(v) for v in args[0].split(",")), sorted(args[1:3])))
+        elif key == "tails":
+            for a in args:
+                e, v = a.split("=")
+                k["tails"][(e[:-1], int(e[-1]))] = float(v)
         elif key == "pin":
             k["pins"] += [tuple(int(v) for v in a.split(",")) for a in args]
         else:
@@ -601,6 +614,7 @@ KNOWN = {
     "stevedore": [{2: 1, 1: -1, 0: 2, -1: -2, -2: 1, -3: -1, -4: 1}],
     # what the published bowline diagram closes up to; used to tie sheet_bend.txt to it
     "bowline-closure": [{1: -1, 0: 2, -1: -1, -2: 2, -3: -1, -4: 1, -5: -1}],
+    "8_18": [{4: 1, 3: -4, 2: 6, 1: -7, 0: 9, -1: -7, -2: 6, -3: -4, -4: 1}],
     "twist6": [   # a clasp closed over 6 half-twists: 8_1, or 7_2 if the twists run the other way
         {2: 1, 1: -1, 0: 2, -1: -2, -2: 2, -3: -2, -4: 1, -5: -1, -6: 1},
         {-1: 1, -2: -1, -3: 2, -4: -2, -5: 2, -6: -1, -7: 1, -8: -1}],
@@ -701,6 +715,42 @@ def analyse(curves, k):
     return sig, ncr, v, name
 
 
+def extra_checks(curves, k, log=print):
+    """expect_each / halves: knot types of single ropes and of the two pieces of a rope
+    cut at a loop tip. Raises DiagramError on a mismatch."""
+    H = k["rows"]
+    cc = coarse_copy(curves)
+    if k["expect_each"]:
+        for c in cc:
+            if c["post"]:
+                continue
+            v, _ = jones(close_up([c])[0])
+            nm = identify(v)
+            log("   rope %s alone: %s" % (c["name"], nm or fmt_poly(v)))
+            if nm != k["expect_each"]:
+                raise DiagramError("%s: rope %s alone should be %s, is %s" % (
+                    k["name"], c["name"], k["expect_each"], nm or fmt_poly(v)))
+    for (cx, cy), want in k["halves"]:
+        target = np.array([cx * CELL, (H - 1 - cy) * CELL])
+        best = None
+        for c in cc:
+            if c["post"]:
+                continue
+            d = np.linalg.norm(c["P"][:, :2] - target, axis=1)
+            if best is None or d.min() < best[0]:
+                best = (d.min(), c, int(d.argmin()))
+        if best is None or best[0] > CELL:
+            raise DiagramError("%s: halves cell %d,%d is not on a rope" % (k["name"], cx, cy))
+        _, c, i = best
+        got = []
+        for piece in (c["P"][:i + 1], c["P"][i:]):
+            v, _ = jones(close_up([dict(c, P=piece)])[0])
+            got.append(identify(v) or fmt_poly(v))
+        log("   cut at the loop tip: the two pieces are %s and %s" % tuple(got))
+        if sorted(got) != want:
+            raise DiagramError("%s: pieces should be %s, are %s" % (k["name"], want, got))
+
+
 def build_one(path, log=print):
     k = parse(path)
     curves = lift(k)
@@ -711,6 +761,7 @@ def build_one(path, log=print):
         sum(len(r["keys"]) for r in k["ropes"] if not r["post"]) // 2 +
         0))
     status = "no expectation"
+    extra_checks(curves, k, log)
     if v0 is not None:
         log("   ropes alone, ends carried away: V(t) = %s  -> %s" % (fmt_poly(v0), name0 or "(not in table)"))
     if k["expect"]:
@@ -728,7 +779,7 @@ def build_one(path, log=print):
         rr, "" if rp > 1e8 else ", rope/post %.2f r" % rp))
     if rr < 0.1 or rp < 0.1:
         raise DiagramError("%s: ropes overlap after relaxation (gap %.2f / %.2f)" % (k["name"], rr, rp))
-    trim_tails(curves, k["tail"])
+    trim_tails(curves, k["tail"], k["tails"])
     sig2, _, v2, _ = analyse(curves, k)
     if sig2 != sig0 or v2 != v0:
         raise DiagramError("%s: trimming the ends changed the knot" % k["name"])
@@ -739,7 +790,7 @@ def build_one(path, log=print):
     return k, curves, {"status": status, "type": name0, "jones": v0, "gap": rr, "gap_post": rp}
 
 
-def trim_tails(curves, tail, near=3.4):
+def trim_tails(curves, tail, tails=None, near=3.4):
     """Cut each free end back to `tail` beyond the last place the rope touches anything,
     and shorten posts to a little more than the rope's extent along them."""
     ropes = [c for c in curves if not c["post"]]
@@ -763,8 +814,10 @@ def trim_tails(curves, tail, near=3.4):
         idx = np.nonzero(touch)[0]
         if len(idx) == 0:
             continue
-        n = int(round(tail / 0.25))
-        c["P"] = P[max(0, idx[0] - n): idx[-1] + n + 1]
+        tails = tails or {}
+        n0 = int(round(tails.get((c["name"], c.get("flip", 0)), tail) / 0.25))
+        n1 = int(round(tails.get((c["name"], 1 - c.get("flip", 0)), tail) / 0.25))
+        c["P"] = P[max(0, idx[0] - n0): idx[-1] + n1 + 1]
         c["anchors"] = [0, len(c["P"]) - 1]
     if ropes:
         allp = np.vstack([c["P"] for c in ropes])
@@ -794,29 +847,52 @@ def write_scad(results, out):
     open(out, "w").write("\n".join(L) + "\n")
 
 
+def _build_job(f):
+    """One knot in a worker process: -> (result, log lines) or an error string."""
+    lines = []
+    try:
+        return build_one(f, log=lines.append), lines, None
+    except (DiagramError, ArithmeticError, AssertionError) as e:
+        return None, lines, "%s: %s" % (f, e)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["build", "check"])
     ap.add_argument("files", nargs="+")
     ap.add_argument("-o", "--out")
+    ap.add_argument("-j", "--jobs", type=int, default=os.cpu_count() or 1)
     a = ap.parse_args()
-    results = []
-    for f in a.files:
-        try:
-            if a.cmd == "check":
+    if a.cmd == "check":
+        for f in a.files:
+            try:
                 k = parse(f)
                 curves = lift(k)
                 _, _, v, name = analyse(curves, k)
                 print("%s: %s  %s" % (k["name"], name or "(not in table)", fmt_poly(v) if v else ""))
-            else:
-                results.append(build_one(f))
-        except (DiagramError, ArithmeticError, AssertionError) as e:
-            sys.exit("%s: %s" % (f, e))
-    if a.cmd == "build":
-        if not a.out:
-            sys.exit("build needs -o")
-        write_scad(results, a.out)
-        print("wrote %s (%d knots)" % (a.out, len(results)))
+                extra_checks(curves, k)
+            except (DiagramError, ArithmeticError, AssertionError) as e:
+                sys.exit("%s: %s" % (f, e))
+        return
+    if not a.out:
+        sys.exit("build needs -o")
+    if a.jobs > 1 and len(a.files) > 1:
+        import multiprocessing
+        with multiprocessing.Pool(min(a.jobs, len(a.files))) as pool:
+            done = pool.map(_build_job, a.files, chunksize=1)
+    else:
+        done = [_build_job(f) for f in a.files]
+    results, failed = [], []
+    for res, lines, err in done:
+        print("\n".join(lines))
+        if err:
+            failed.append(err)
+        else:
+            results.append(res)
+    if failed:
+        sys.exit("\n".join(failed))
+    write_scad(results, a.out)
+    print("wrote %s (%d knots)" % (a.out, len(results)))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,51 @@
+# SLIP KNOT. An overhand knot in which a bight of the SHORT end is pulled through
+# instead of the end itself: pulling the short end (bottom) spills the knot.
+#
+# Check: the whole rope is unknotted (it pulls out), and cut at the tip of the bight one
+# piece is an overhand (trefoil) while the other is a plain strand.
+#! expect unknot
+#! halves 19,0 trefoil unknot
+#! pin 18,0 20,0
+#! tails A0=16 A1=6
+#! relax 1500
+                  +-+
+                  | |
+                  | |
+                  | |
+                  | |
+                  | |
+                  | |
+                  | |
+                  | |
+                  | |
+                  | |
+                  | |
+                  | |
+                  | |
+            +-----------+
+            |     | |   |
+            |     | |   |
+            |     | |   |
+            |     | |   |
+            |     | |   |
+            |     | |   |
+            |     | |   |
+>-----------------|-|---+
+            |     | |
+            |     | |
+            |     | |
+            |     | |
+            |     | |
+            |     | |
+            |     | |
+            +-----+ |
+                    |
+                    |
+                    |
+                    |
+                    |
+                    |
+                    |
+                    |
+                    |
+                    >

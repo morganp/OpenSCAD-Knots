@@ -1,0 +1,29 @@
+# FIGURE-EIGHT LOOP (figure-eight on a bight). A figure-eight knot tied with the rope
+# doubled; the doubled end is the loop. Shown round a spar, which keeps the eye open.
+#
+# Check: cut at the tip of the loop, each of the two strands is a figure-eight knot.
+# (The whole rope is unknotted, as for every knot that can be tied in a bight.)
+#! expect unknot
+#! halves 46,6 figure8 figure8
+#! post_radius 3
+#! relax 2500
+                                      P
+           +-------------+            |
+           |             |            |
+           | +---------+ |            |
+           | |         | |            |
+   +-------------------|-|--------------------+
+   |       | |         | |            |       |
+   | +-----------------|-|------------|-------+
+   | |     | |         | |            |
+>----------|-|---------+ |            |
+   | |     | |           |            |
+>----------|-|-----------+            |
+   | |     | |                        P
+   | |     | |
+   | |     | |
+   | |     | |
+   | |     | |
+   | +-----+ |
+   |         |
+   +---------+

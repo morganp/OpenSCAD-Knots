@@ -1,0 +1,59 @@
+# HIGHWAYMAN'S HITCH on a spar (quick release). Three bights: the first goes up behind
+# the spar; a bight of the standing part comes up in front and through the first; a
+# bight of the short end comes up in front and through the second. Load on the standing
+# part (right-hand end at the bottom) locks it; a pull on the short end spills it.
+#
+# Check: unknotted (all bights) - a weak check. Compare with a picture.
+#! expect unknot
+#! pin 16,0 12,0
+#! tails A0=6 A1=14
+#! relax 2000
+            +---+
+            |   |
+            |   |
+            |   |
+            |   |
+            |   |
+          +-------+
+          | |   | |
+          | |   | |
+          | |   | |
+          | |   | |
+          | |   | |
+      +-----|---|-----+
+      |   | |   | |   |
+      |   | |   | |   |
+      |   | |   | |   |
+      |   | |   | |   |
+      |   | |   | |   |
+      |   | |   | |   |
+      |   | |   | |   |
+      |   | |   | |   |
+      |   | |   | |   |
+      |   | |   | |   |
+      |   | |   | |   |
+P---------|-|---|-|---------P
+      |   | |   | |   |
+      |   | |   | |   |
+      |   | |   | |   |
+      |   | |   | |   |
+      |   | |   | |   |
+      +---+ |   | |   |
+            |   | |   |
+            |   | |   |
+            |   | |   |
+            |   +-----+
+            |     |
+            |     |
+            |     |
+            |     |
+            |     |
+            |     |
+            |     |
+            |     |
+            |     |
+            |     |
+            |     |
+            |     |
+            |     |
+            >     >

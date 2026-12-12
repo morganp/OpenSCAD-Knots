@@ -1,0 +1,33 @@
+# CARRICK BEND, laid out flat. Rope A makes a loop; rope B weaves through it over and
+# under alternately, eight crossings in all. Standing parts leave on opposite sides,
+# and so do the two short ends.
+#
+# Check: joining the ropes end to end round the outside gives the carrick mat, which
+# is the knot 8_18. Any single wrong over/under gives something else.
+# Kept nearly flat (few relaxation steps): pulled hard, a carrick bend capsizes.
+#! expect 8_18
+#! join A0-B0 A1-B1
+#! relax 120
+              >
+              |
+              |
+              |
+              |
+              |
+          +-------+
+          |   |   |
+          |   |   |
+          |   |   |
+      +-------|----------->
+      |   |   |   |
+      |   |   |   |
+      |   |   |   |
+>---------|-------+
+      |   |   |
+      |   |   |
+      |   |   |
+      +-------+
+          |
+          |
+          |
+          >

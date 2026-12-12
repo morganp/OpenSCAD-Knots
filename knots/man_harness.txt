@@ -1,0 +1,40 @@
+# MAN HARNESS KNOT (artillery loop). Make a loop and lay the standing part across it;
+# pull the far side of the loop over that standing part and under the near side.
+# The pulled-out bight is the loop, shown round a spar.
+#
+# Check: unknotted when the loop is pulled out (tied in the bight). That is a weak
+# check; the weave (over one, under the next) is what is drawn. Compare with a picture.
+#! expect unknot
+#! post_radius 3
+#! relax 2000
+              +---+   +---+
+              |   |   |   |
+              |   |   |   |
+              |   |   |   |
+              |   |   |   |
+              |   |   |   |
+              |   |   |   |
+              |   |   |   |
+              +---|---|--------------->
+                  |   |   |
+                  |   |   |
+                  |   |   |
+                  |   |   |
+                  |   |   |
+                  |   |   |
+                  |   |   |
+>-------------------------+
+                  |   |
+                  |   |
+                  |   |
+                  |   |
+                  |   |
+                  |   |
+                  |   |
+            P-----|---------P
+                  |   |
+                  |   |
+                  |   |
+                  |   |
+                  |   |
+                  +---+

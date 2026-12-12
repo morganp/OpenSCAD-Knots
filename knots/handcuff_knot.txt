@@ -1,0 +1,31 @@
+# HANDCUFF KNOT. Two turns made the same way and overlapped as for a clove hitch;
+# the inner edge of each turn is pulled out through the other turn, giving two
+# adjustable loops (shown round two spars).
+#
+# Check: unknotted when the loops are pulled out (tied in the bight) - a weak check.
+# Drawn from the tying method; compare with a picture. Made with opposite turns it
+# would be a Tom fool's knot.
+#! expect unknot
+#! post_radius 3
+#! relax 2000
+        P
+        |
+        |       +---------------+               P
+        |       |               |               |
+        |       |               |               |
+        |       |               |               |
+    +---|-----------------------|---------+     |
+    |   |       |               |         |     |
+    |   |       |               +---------|-----|---+
+    |   |       |                         |     |   |
+    |   |       |               +---------|---------+
+    |   |       |               |         |     |
+    +---------------------------|--------------------------->
+        |       |               |         |     |
+        |       |               |         |     |
+        |       |               |         |     |
+        |       +-------------------------+     P
+        |                       |
+        P                       |
+                                |
+>-------------------------------+

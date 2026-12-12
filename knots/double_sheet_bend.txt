@@ -1,0 +1,30 @@
+# DOUBLE SHEET BEND. As sheet_bend.txt, but the hitching rope goes round both legs of
+# the bight twice before it is tucked under its own standing part.
+# The bight is the rope with two ends at the bottom right.
+#
+# No knot-type prediction for this one: it is the sheet bend diagram with one more turn
+# drawn in. Compare with a picture.
+#! relax 1500
+      >
+      |
+  +---|-----+
+  |   |     |
+  +-------+ |
+      |   | |
+    +-----|-|-+
+    | |   | | |
+    | | +-----+
+    | | | | |
+    | | +-|-|-+
+    | |   | | |
+    | +-------+
+    |     | |
+    |     | |
+    |     | |
+>---+     | |
+          | |
+          | |
+          > |
+            |
+            |
+            >
